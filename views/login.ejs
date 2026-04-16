@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PingBox — Sign In</title>
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+
+<div class="auth-container">
+
+  <div class="auth-left">
+    <div class="left-top">
+      <span class="brand-name">PingBox</span>
+    </div>
+    <div class="left-mid">
+      <h2>Where<br><em>conversations</em><br>flow freely.</h2>
+      <p>Secure, real-time messaging<br>with a transparent chat ledger.</p>
+    </div>
+    <div class="left-bottom">
+      <p>© 2026 PingBox</p>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <h1 class="card-heading">Welcome back</h1>
+      <p class="card-subheading">Sign in to your account to continue</p>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="server-error" style="color: #ff4d4d; margin-bottom: 16px; font-weight: 500; text-align: center;"><%= error %></div>
+      <% } %>
+
+      <div class="tabs">
+        <span class="tab <%= (typeof activeTab !== 'undefined' && activeTab === 'signup') ? '' : 'active' %>" onclick="showLogin()">Sign In</span>
+        <span class="tab <%= (typeof activeTab !== 'undefined' && activeTab === 'signup') ? 'active' : '' %>" onclick="showSignup()">Create Account</span>
+      </div>
+
+      <form action="/login" method="POST" onsubmit="return validateLogin(event)">
+      <div id="loginForm" class="<%= (typeof activeTab !== 'undefined' && activeTab === 'signup') ? 'hidden' : '' %>">
+        <label class="field-label">Username / Email</label>
+        <input type="email" name="email" id="loginEmail" placeholder="you@example.com">
+        <small class="error" id="loginEmailError"></small>
+
+        <label class="field-label">Password</label>
+        <input type="password" name="password" id="loginPassword" placeholder="Min. 6 characters">
+        <small class="error" id="loginPasswordError"></small>
+
+        <button type="submit">Continue →</button>
+      </div>
+      </form>
+
+      <form action="/signup" method="POST" onsubmit="return validateSignup(event)">
+      <div id="signupForm" class="<%= (typeof activeTab !== 'undefined' && activeTab === 'signup') ? '' : 'hidden' %>">
+  
+        <label class="field-label">Username</label>
+        <input type="text" name="username" id="signupUsername" placeholder="Choose a username" required>
+        <small class="error" id="signupUsernameError"></small>
+
+        <label class="field-label">Email address</label>
+        <input type="email" name="email" id="signupEmail" placeholder="you@example.com" required>
+        <small class="error" id="signupEmailError"></small>
+
+        <label class="field-label">Password</label>
+        <input type="password" name="password" id="signupPassword" placeholder="Min. 6 characters" required>
+        <small class="error" id="signupPasswordError"></small>
+
+        <label class="field-label">Confirm password</label>
+        <input type="password" id="signupConfirmPassword" placeholder="Repeat your password">
+        <small class="error" id="signupConfirmPasswordError"></small>
+
+        <button type="submit">Create Account →</button>
+      </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script src="/js/script.js"></script>
+</body>
+</html>

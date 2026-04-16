@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PingBox — Chat</title>
+  <link rel="stylesheet" href="/css/chat.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="sidebar">
+
+      <div class="brand">
+        <img src="/images/logo.png" alt="PingBox">
+        <h2>PingBox</h2>
+      </div>
+
+      <div class="sidebar-search">
+        <input type="text" placeholder="Search conversations…">
+      </div>
+
+      <span class="sidebar-label">Messages</span>
+
+      <div class="user-list" id="userListContainer">
+        <!-- Dynamically populated by JS based on server users -->
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="my-avatar">Y</div>
+        <div>
+          <div class="my-name" id="myNameDisplay">You</div>
+          <div class="my-status">● Active</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="chat-area">
+
+      <div id="welcomeScreen" class="welcome-screen"
+        style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--ink-mid); position: relative;">
+        <div class="sidebar-toggle welcome-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">☰</div>
+        <h2>Welcome to PingBox</h2>
+        <p style="margin-top: 8px;">Select a chat from the sidebar to start messaging.</p>
+      </div>
+
+      <div id="chatScreen" class="chat-screen hidden" style="display: flex; flex-direction: column; height: 100%;">
+        <div class="chat-header">
+          <div class="chat-user">
+            <div class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">☰</div>
+            <div class="avatar-wrap">
+              <div class="avatar big" id="chatUserAvatar">V</div>
+              <div class="online-dot" id="chatUserOnlineDot"></div>
+            </div>
+            <div class="chat-user-info">
+              <h3 id="chatUserName">Vaidehi</h3>
+              <p class="status" id="chatUserStatus">Online</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <div class="header-btn" title="Search">⌕</div>
+            <div class="header-btn" title="More options">⋯</div>
+          </div>
+        </div>
+
+        <div class="chat-messages">
+          <div class="date-divider"><span>Today</span></div>
+        </div>
+
+        <div class="chat-input">
+          <input type="text" placeholder="Type a message…">
+          <button onclick="sendMessage()">Send ↑</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+      const currentUser = "<%= username %>"; // Received from server
+  </script>
+  <script src="/js/chat.js"></script>
+</body>
+
+</html>
